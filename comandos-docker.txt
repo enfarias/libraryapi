@@ -1,0 +1,11 @@
+# 1. Criar uma rede
+docker network create library-network
+
+# 2. Criar um volume para persistir os dados do PostgreSQL
+docker volume create library_pgdata
+
+# 3. Rodar container Postgre na versão 16.3 em segundo plano (-d)
+docker run -d --name librarydb -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library -v library_pgdata:/var/lib/postgresql/data --network library-network postgres:16.3
+
+# 4. Rodar pgAdmin 4 em segundo plano (-d)
+docker run -d --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin --network library-network dpage/pgadmin4:8.9
