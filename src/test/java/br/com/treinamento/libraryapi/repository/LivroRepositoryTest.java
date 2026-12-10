@@ -3,6 +3,7 @@ package br.com.treinamento.libraryapi.repository;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -95,6 +96,20 @@ class LivroRepositoryTest {
     void deletarCascadeTest() {
         UUID id = UUID.fromString("0b7ee795-eadf-409f-ba2d-9889204e5c25");
         repository.deleteById(id);
+    }
+
+    @Test
+    @Transactional
+    void buscarLivroTest() {
+        UUID id = UUID.fromString("75252092-8f67-4143-afa9-f15998f773a4");
+        Livro livro = repository.findById(id).orElse(null);
+        System.out.println("Livro:");
+        System.out.println(livro.getTitulo());
+
+        System.out.println("Autor:");
+        System.out.println(livro.getAutor().getNome());
+
+
     }
 
 }
