@@ -3,6 +3,7 @@ package br.com.treinamento.libraryapi.repository;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -104,6 +105,15 @@ public class AutorRepositoryTest {
         repository.save(autor);
 
         //livroRepository.saveAll(autor.getLivros());
+    }
+
+    @Test
+    @Transactional
+    void listarLivrosAutor(){
+        var id =  UUID.fromString("d4c470de-b2cc-4830-bb02-75b05e27e66a");
+        var autor = repository.findById(id).get();
+        autor.getLivros().forEach(System.out::println);
+
     }
 
 }
