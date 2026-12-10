@@ -110,8 +110,12 @@ public class AutorRepositoryTest {
     void listarLivrosAutor(){
         var id =  UUID.fromString("d4c470de-b2cc-4830-bb02-75b05e27e66a");
         var autor = repository.findById(id).get();
-        autor.getLivros().forEach(System.out::println);
 
+        // buscar os livros do autor
+        List<Livro> livrosLista = livroRepository.findByAutor(autor);
+        autor.setLivros(livrosLista);
+
+        autor.getLivros().forEach(System.out::println);
     }
 
 }
