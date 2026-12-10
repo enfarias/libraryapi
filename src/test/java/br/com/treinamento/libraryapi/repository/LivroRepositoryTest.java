@@ -78,4 +78,23 @@ class LivroRepositoryTest {
         repository.save(livro);
     }
 
+    @Test
+    void atualizarAutorDoLivroTest() {
+        UUID id = UUID.fromString("0b7ee795-eadf-409f-ba2d-9889204e5c25");
+        var livroParaAtualizar = repository.findById(id).orElse(null);
+
+        UUID idAutor = UUID.fromString("784e47ff-5d6c-473f-aff9-c1ebd9669832");
+        Autor autor = autorRepository.findById(idAutor).orElse(null);
+
+        livroParaAtualizar.setAutor(autor);
+
+        repository.save(livroParaAtualizar);
+    }
+
+    @Test
+    void deletarCascadeTest() {
+        UUID id = UUID.fromString("0b7ee795-eadf-409f-ba2d-9889204e5c25");
+        repository.deleteById(id);
+    }
+
 }
