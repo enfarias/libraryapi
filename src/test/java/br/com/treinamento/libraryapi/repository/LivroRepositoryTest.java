@@ -102,7 +102,7 @@ class LivroRepositoryTest {
     @Test
     @Transactional
     void buscarLivroTest() {
-        UUID id = UUID.fromString("75252092-8f67-4143-afa9-f15998f773a4");
+        UUID id = UUID.fromString("984b98e1-5b5a-4829-9da3-33ae09286ed3");
         Livro livro = repository.findById(id).orElse(null);
         System.out.println("Livro:");
         System.out.println(livro.getTitulo());

@@ -70,7 +70,7 @@ public class AutorRepositoryTest {
 
     @Test
     public void deleteTest() {
-        var id =  UUID.fromString("5927b2f3-8f10-467f-92d0-9452c7b84723");
+        var id =  UUID.fromString("20191e22-c344-408b-93cd-430de4e627f9");
         var maria = repository.findById(id).get();
         repository.delete(maria);
     }
