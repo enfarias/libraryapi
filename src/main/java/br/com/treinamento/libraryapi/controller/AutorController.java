@@ -1,6 +1,7 @@
 package br.com.treinamento.libraryapi.controller;
 
 import br.com.treinamento.libraryapi.controller.dto.AutorDTO;
+import br.com.treinamento.libraryapi.controller.dto.ErroResposta;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.service.AutorService;
 import org.springframework.http.ResponseEntity;
