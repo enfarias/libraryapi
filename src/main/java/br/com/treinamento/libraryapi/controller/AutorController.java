@@ -6,6 +6,7 @@ import br.com.treinamento.libraryapi.exceptions.OperacaoNaoPermitidaException;
 import br.com.treinamento.libraryapi.exceptions.RegistroDuplicadoException;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.service.AutorService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,14 +27,11 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("autores")
+@RequiredArgsConstructor
 // http://localhost:8080/autores
 public class AutorController {
 
     private final AutorService service;
-
-    public AutorController(AutorService service) {
-        this.service = service;
-    }
 
     @PostMapping
     public ResponseEntity<Object> salvar(@RequestBody AutorDTO autor) {
