@@ -6,6 +6,7 @@ import br.com.treinamento.libraryapi.exceptions.OperacaoNaoPermitidaException;
 import br.com.treinamento.libraryapi.exceptions.RegistroDuplicadoException;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.service.AutorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,7 +35,7 @@ public class AutorController {
     private final AutorService service;
 
     @PostMapping
-    public ResponseEntity<Object> salvar(@RequestBody AutorDTO autor) {
+    public ResponseEntity<Object> salvar(@RequestBody @Valid AutorDTO autor) {
         try {
             Autor autorEntidade = autor.mapearParaAutor();
             service.salvar(autorEntidade);
