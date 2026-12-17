@@ -27,7 +27,7 @@ public class AutorRepositoryTest {
     public void salvarTest() {
         Autor autor = new Autor();
         autor.setNome("Maria");
-        autor.setNacionalidade("Brasileira");
+        autor.setNacionalidade("Americana");
         autor.setDataNascimento(LocalDate.of(1960, 3, 15));
 
         var autorSalvo = repository.save(autor);

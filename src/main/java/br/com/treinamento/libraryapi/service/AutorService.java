@@ -6,7 +6,10 @@ import br.com.treinamento.libraryapi.repository.AutorRepository;
 import br.com.treinamento.libraryapi.repository.LivroRepository;
 import br.com.treinamento.libraryapi.validator.AutorValidator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -59,6 +62,23 @@ public class AutorService {
         }
 
         return repository.findAll();
+    }
+
+    public List<Autor> pesquisaByExample(String nome, String nacionalidade) {
+        String nomeFiltro = StringUtils.hasText(nome) ? nome.trim() : null;
+        String nacionalidadeFiltro = StringUtils.hasText(nacionalidade) ? nacionalidade.trim() : null;
+
+        var autor = new Autor();
+        autor.setNome(nomeFiltro);
+        autor.setNacionalidade(nacionalidadeFiltro);
+
+        ExampleMatcher matcher = ExampleMatcher
+                .matching()
+                .withIgnoreNullValues()
+                .withIgnoreCase()
+                .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
+        Example<Autor> example = Example.of(autor, matcher);
+        return repository.findAll(example);
     }
 
     public boolean possuiLivro(Autor autor) {
