@@ -3,8 +3,6 @@ package br.com.treinamento.libraryapi.controller.mappers;
 import br.com.treinamento.libraryapi.controller.dto.AutorDTO;
 import br.com.treinamento.libraryapi.model.Autor;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Mappings;
 
 @Mapper(componentModel = "spring")
 public interface AutorMapper {
