@@ -2,6 +2,8 @@ package br.com.treinamento.libraryapi.repository.specs;
 
 import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
 import org.springframework.data.jpa.domain.Specification;
 
 public class LivroSpecs {
@@ -27,7 +29,8 @@ public class LivroSpecs {
 
     public static Specification<Livro> nomeAutorLike(String nome) {
         return (root, query, cb) -> {
-            return cb.like(cb.upper(root.get("autor").get("nome")), "%" + nome.toUpperCase() + "%");
+            Join<Object, Object> joinAutor = root.join("autor", JoinType.LEFT);
+            return cb.like(cb.upper(joinAutor.get("nome")), "%" + nome.toUpperCase() + "%");
         };
 
     }
