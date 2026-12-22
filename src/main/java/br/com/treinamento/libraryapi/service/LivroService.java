@@ -3,6 +3,7 @@ package br.com.treinamento.libraryapi.service;
 import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
 import br.com.treinamento.libraryapi.repository.LivroRepository;
+import br.com.treinamento.libraryapi.validator.LivroValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -22,8 +23,10 @@ import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.tituloLi
 public class LivroService {
 
     private final LivroRepository repository;
+    private final LivroValidator validator;
 
     public Livro salvar(Livro livro) {
+        validator.validar(livro);
         return repository.save(livro);
     }
 
@@ -72,6 +75,7 @@ public class LivroService {
         if (livro.getId() == null) {
             throw new IllegalArgumentException("Para atualizar, é necessário que o livro já exista na base");
         }
+        validator.validar(livro);
         repository.save(livro);
     }
 }
