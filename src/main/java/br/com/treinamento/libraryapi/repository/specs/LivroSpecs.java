@@ -25,4 +25,11 @@ public class LivroSpecs {
                         root.get("dataPublicacao"), cb.literal("YYYY")), anoPublicacao.toString());
     }
 
+    public static Specification<Livro> nomeAutorLike(String nome) {
+        return (root, query, cb) -> {
+            return cb.like(cb.upper(root.get("autor").get("nome")), "%" + nome.toUpperCase() + "%");
+        };
+
+    }
+
 }

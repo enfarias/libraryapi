@@ -14,6 +14,7 @@ import java.util.UUID;
 import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.anoPublicacaoEqual;
 import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.generoEqual;
 import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.isbnEqual;
+import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.nomeAutorLike;
 import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.tituloLike;
 
 @Service
@@ -58,6 +59,10 @@ public class LivroService {
 
         if (anoPublicacao != null) {
             specs = specs.and(anoPublicacaoEqual(anoPublicacao));
+        }
+
+        if (nomeAutor != null) {
+            specs = specs.and(nomeAutorLike(nomeAutor));
         }
 
         return repository.findAll(specs);
