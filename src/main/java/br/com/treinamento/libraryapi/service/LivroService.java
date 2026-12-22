@@ -1,12 +1,20 @@
 package br.com.treinamento.libraryapi.service;
 
+import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
 import br.com.treinamento.libraryapi.repository.LivroRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.anoPublicacaoEqual;
+import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.generoEqual;
+import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.isbnEqual;
+import static br.com.treinamento.libraryapi.repository.specs.LivroSpecs.tituloLike;
 
 @Service
 @RequiredArgsConstructor
@@ -26,4 +34,32 @@ public class LivroService {
         repository.delete(livro);
     }
 
+    public List<Livro> pesquisa(
+            String isbn, String titulo, String nomeAutor, GeneroLivro genero, Integer anoPublicacao) {
+
+       // Specification<Livro> specs = Specification
+       //         .where(LivroSpecs.isbnEqual(isbn))
+       //         .and(LivroSpecs.tituloLike(titulo))
+       //         .and(LivroSpecs.generoEqual((genero));
+
+        Specification<Livro> specs = Specification.where((root, query, cb) -> cb.conjunction());
+
+        if (isbn != null) {
+            specs = specs.and(isbnEqual(isbn));
+        }
+
+        if (titulo != null) {
+            specs = specs.and(tituloLike(titulo));
+        }
+
+        if (genero != null) {
+            specs = specs.and(generoEqual(genero));
+        }
+
+        if (anoPublicacao != null) {
+            specs = specs.and(anoPublicacaoEqual(anoPublicacao));
+        }
+
+        return repository.findAll(specs);
+    }
 }

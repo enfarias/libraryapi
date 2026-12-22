@@ -3,6 +3,7 @@ package br.com.treinamento.libraryapi.controller;
 import br.com.treinamento.libraryapi.controller.dto.CadastroLivroDTO;
 import br.com.treinamento.libraryapi.controller.dto.ResultadoPesquisaLivroDTO;
 import br.com.treinamento.libraryapi.controller.mappers.LivroMapper;
+import br.com.treinamento.libraryapi.model.GeneroLivro;
 import br.com.treinamento.libraryapi.model.Livro;
 import br.com.treinamento.libraryapi.service.LivroService;
 import jakarta.validation.Valid;
@@ -14,9 +15,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("livros")
@@ -51,6 +55,29 @@ public class LivroController implements GenericController {
                     service.deletar(livro);
                     return ResponseEntity.noContent().build();
                 }).orElseGet(() -> ResponseEntity.notFound().build());
+
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ResultadoPesquisaLivroDTO>> pesquisa(
+        @RequestParam(value="isbn", required = false)
+        String isbn,
+        @RequestParam(value="titulo", required = false)
+        String titulo,
+        @RequestParam(value="nome-autor", required = false)
+        String nomeAutor,
+        @RequestParam(value="genero", required = false)
+        GeneroLivro genero,
+        @RequestParam(value="ano-publicacao", required = false)
+        Integer anoPublicacao
+    ){
+        var resultado = service.pesquisa(isbn, titulo, nomeAutor, genero, anoPublicacao);
+        var lista = resultado
+                .stream()
+                .map(mapper::toDTO)
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(lista);
 
     }
 
