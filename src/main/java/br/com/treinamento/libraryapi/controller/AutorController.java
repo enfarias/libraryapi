@@ -3,11 +3,15 @@ package br.com.treinamento.libraryapi.controller;
 import br.com.treinamento.libraryapi.controller.dto.AutorDTO;
 import br.com.treinamento.libraryapi.controller.mappers.AutorMapper;
 import br.com.treinamento.libraryapi.model.Autor;
+import br.com.treinamento.libraryapi.model.Usuario;
 import br.com.treinamento.libraryapi.service.AutorService;
+import br.com.treinamento.libraryapi.service.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,12 +35,22 @@ import java.util.stream.Collectors;
 public class AutorController implements GenericController {
 
     private final AutorService service;
+    private final UsuarioService usuarioService;
     private final AutorMapper mapper;
 
     @PostMapping
     @PreAuthorize("hasRole('GERENTE')")
-    public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
+    public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto,
+                                       Authentication authentication) {
+
+       // System.out.println(authentication);
+
+        UserDetails usuarioLogado = (UserDetails) authentication.getPrincipal();
+        Usuario usuario = usuarioService.obterPorLogin(usuarioLogado.getUsername());
+
         Autor autor = mapper.toEntity(dto);
+        autor.setIdUsuario(usuario.getId());
+
         service.salvar(autor);
         URI location = gerarHeaderLocation(autor.getId());
         return ResponseEntity.created(location).build();
