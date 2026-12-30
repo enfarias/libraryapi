@@ -21,7 +21,8 @@ public class CustomAuthentication implements Authentication {
     public Collection<GrantedAuthority> getAuthorities() {
         return this.usuario
                 .getRoles()
-                .stream().map(role -> new SimpleGrantedAuthority("ROLE_" +role))
+                .stream()
+                .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
     }
 
