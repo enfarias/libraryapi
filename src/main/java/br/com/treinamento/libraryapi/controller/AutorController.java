@@ -4,6 +4,7 @@ import br.com.treinamento.libraryapi.controller.dto.AutorDTO;
 import br.com.treinamento.libraryapi.controller.mappers.AutorMapper;
 import br.com.treinamento.libraryapi.model.Autor;
 import br.com.treinamento.libraryapi.model.Usuario;
+import br.com.treinamento.libraryapi.security.SecurityService;
 import br.com.treinamento.libraryapi.service.AutorService;
 import br.com.treinamento.libraryapi.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -40,17 +41,9 @@ public class AutorController implements GenericController {
 
     @PostMapping
     @PreAuthorize("hasRole('GERENTE')")
-    public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto,
-                                       Authentication authentication) {
-
-       // System.out.println(authentication);
-
-        UserDetails usuarioLogado = (UserDetails) authentication.getPrincipal();
-        Usuario usuario = usuarioService.obterPorLogin(usuarioLogado.getUsername());
+    public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
 
         Autor autor = mapper.toEntity(dto);
-        autor.setIdUsuario(usuario.getId());
-
         service.salvar(autor);
         URI location = gerarHeaderLocation(autor.getId());
         return ResponseEntity.created(location).build();

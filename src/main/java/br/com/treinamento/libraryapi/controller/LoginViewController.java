@@ -1,5 +1,7 @@
 package br.com.treinamento.libraryapi.controller;
 
+import br.com.treinamento.libraryapi.security.CustomAuthentication;
+import ch.qos.logback.core.net.SyslogOutputStream;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +18,9 @@ public class LoginViewController {
     @GetMapping("/")
     @ResponseBody
     public String paginaHome(Authentication authentication) {
+        if (authentication instanceof CustomAuthentication customAuth) {
+            System.out.println(customAuth.getUsuario());
+        }
         return "Olá " + authentication.getName();
     }
 }
