@@ -16,10 +16,11 @@ public class SecurityService {
 
     public Usuario obterUsuarioLogado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetails userDetais = (UserDetails) authentication.getPrincipal();
 
-        String login = userDetais.getUsername();
-        return usuarioService.obterPorLogin(login);
+        if(authentication instanceof CustomAuthentication customAuth) {
+            return customAuth.getUsuario();
+        }
 
+        return null;
     }
 }
