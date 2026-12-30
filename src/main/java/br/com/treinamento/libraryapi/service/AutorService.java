@@ -2,8 +2,10 @@ package br.com.treinamento.libraryapi.service;
 
 import br.com.treinamento.libraryapi.exceptions.OperacaoNaoPermitidaException;
 import br.com.treinamento.libraryapi.model.Autor;
+import br.com.treinamento.libraryapi.model.Usuario;
 import br.com.treinamento.libraryapi.repository.AutorRepository;
 import br.com.treinamento.libraryapi.repository.LivroRepository;
+import br.com.treinamento.libraryapi.security.SecurityService;
 import br.com.treinamento.libraryapi.validator.AutorValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
@@ -22,9 +24,12 @@ public class AutorService {
     private final AutorRepository repository;
     private final AutorValidator validator;
     private final LivroRepository livroRepository;
+    private final SecurityService securityService;
 
     public Autor salvar(Autor autor) {
         validator.validar(autor);
+        Usuario usuario = securityService.obterUsuarioLogado();
+        autor.setUsuario(usuario);
         return repository.save(autor);
     }
 
